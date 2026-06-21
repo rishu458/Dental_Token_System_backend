@@ -2,6 +2,7 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import {pool} from '../db.js';
 export const LoginControl = async (req, res) => {
+    console.log("LOGIN REQUEST RECEIVED");
     const { email, password } = req.body;
 
     try{
@@ -40,7 +41,9 @@ export const LoginControl = async (req, res) => {
         );
         res.json({ 
             message: 'Login successful',
-            token 
+            token,
+            role: user.role,
+            email: user.email 
         });
     } catch (error) {
         console.error('Error during login:', error);

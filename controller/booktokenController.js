@@ -5,7 +5,7 @@ export const getBookTokens = async (req, res) => {
 
         console.log("BODY:", req.body);
 
-        const { age, reason, isPregnant, nic, state } = req.body;
+        const { age, reason, isPregnant, nic, state, telephone } = req.body;
 
 
         const tokenData = await createTokenService(
@@ -13,13 +13,15 @@ export const getBookTokens = async (req, res) => {
             reason,
             isPregnant,
             nic,
-            state
+            state,
+            telephone
         );
         
         console.log("TOKEN:", tokenData);
 
         res.status(200).json({
-            message: 'Book token generated successfully',
+            message: tokenData.isNextDayBooking ? "Today's bookings are closed. Your appointment has been scheduled for the next available date." 
+            : "Book token generated successfully",
             ...tokenData
         });
 
